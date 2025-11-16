@@ -35,5 +35,8 @@
   "next": "Next",
   "pageNotFoundTitle": "404",
   "pageNotFoundMessage": "Oops! Page not found",
-  "returnToHome": "Return to Home"
+  "returnToHome": "Return to Home",
+  "saveButton": "Save",
+  "saveConfirmation": "Songs are automatically saved!",
+  "exitAppButton": "Exit App"
 }

@@ -35,5 +35,8 @@
   "next": "Εμπρός",
   "pageNotFoundTitle": "404",
   "pageNotFoundMessage": "Oops! Η σελίδα δεν βρέθηκε",
-  "returnToHome": "Επιστροφή στην Αρχική"
+  "returnToHome": "Επιστροφή στην Αρχική",
+  "saveButton": "Αποθήκευση",
+  "saveConfirmation": "Τα τραγούδια αποθηκεύονται αυτόματα!",
+  "exitAppButton": "Έξοδος από την εφαρμογή"
 }

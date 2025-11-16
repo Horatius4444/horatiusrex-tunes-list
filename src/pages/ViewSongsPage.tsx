@@ -9,6 +9,7 @@ import { format } from "date-fns";
 import NavigationBar from "@/components/NavigationBar";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useNavigate } from "react-router-dom"; // Import useNavigate
 
 interface Song {
   title: string;
@@ -22,6 +23,7 @@ interface ViewSongsPageProps {
 
 const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate(); // Initialize useNavigate
 
   const handleClearSongs = () => {
     if (window.confirm(t("confirmClearSongs"))) {
@@ -59,6 +61,16 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
     showSuccess(t("songsExportedSuccess"));
   };
 
+  const handleSave = () => {
+    // Since songs are automatically saved to localStorage via useEffect in App.tsx,
+    // this button just provides a confirmation.
+    showSuccess(t("saveConfirmation"));
+  };
+
+  const handleExitApp = () => {
+    navigate("/"); // Navigate to the home page
+  };
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
       <LanguageSwitcher />
@@ -71,12 +83,18 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
       <div className="w-full max-w-2xl mb-8">
         <SongList songs={songs} />
       </div>
-      <div className="flex space-x-4 mb-4">
+      <div className="flex flex-wrap justify-center gap-4 mb-4"> {/* Use flex-wrap and gap for better responsiveness */}
         <Button onClick={handleExportSongs} className="px-6 py-3 text-lg">
           {t('exportToFileButton')}
         </Button>
         <Button onClick={handleClearSongs} variant="destructive" className="px-6 py-3 text-lg">
           {t('clearListButton')}
+        </Button>
+        <Button onClick={handleSave} variant="default" className="px-6 py-3 text-lg bg-green-600 hover:bg-green-700 text-white"> {/* Green for Save */}
+          {t('saveButton')}
+        </Button>
+        <Button onClick={handleExitApp} variant="outline" className="px-6 py-3 text-lg border-red-500 text-red-500 hover:bg-red-500 hover:text-white"> {/* Red outline for Exit */}
+          {t('exitAppButton')}
         </Button>
       </div>
       <NavigationBar currentPage={3} totalPages={3} />
