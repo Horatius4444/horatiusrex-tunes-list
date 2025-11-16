@@ -23,6 +23,10 @@ const App = () => {
     setSongs((prevSongs) => [...prevSongs, newSong]);
   };
 
+  const handleAddSongsBatch = (newSongs: Song[]) => {
+    setSongs((prevSongs) => [...prevSongs, ...newSongs]);
+  };
+
   const handleClearSongs = () => {
     setSongs([]);
   };
@@ -35,10 +39,13 @@ const App = () => {
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/add-song" element={<AddSongPage onAddSong={handleAddSong} />} />
+            <Route 
+              path="/add-song" 
+              element={<AddSongPage onAddSong={handleAddSong} onAddSongsBatch={handleAddSongsBatch} />} 
+            />
             <Route
               path="/view-songs"
-              element={<ViewSongsPage songs={songs} onClearSongs={handleClearSongs} />} // Pass onClearSongs
+              element={<ViewSongsPage songs={songs} onClearSongs={handleClearSongs} />}
             />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
