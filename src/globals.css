@@ -5,15 +5,15 @@
 @layer base {
   :root {
     --background: 210 30% 80%; /* Αρκετά πιο σκούρο απαλό γαλάζιο */
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 220 80% 8%; /* Πολύ σκούρο μπλε */
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 220 80% 8%; /* Πολύ σκούρο μπλε */
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 220 80% 8%; /* Πολύ σκούρο μπλε */
 
-    --primary: 222.2 47.4% 11.2%;
+    --primary: 220 60% 12%; /* Πολύ σκούρο μπλε */
     --primary-foreground: 210 40% 98%;
 
     --secondary: 210 40% 96.1%;
@@ -62,7 +62,7 @@
     --popover-foreground: 210 40% 98%;
 
     --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary-foreground: 220 60% 12%; /* Πολύ σκούρο μπλε */
 
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
