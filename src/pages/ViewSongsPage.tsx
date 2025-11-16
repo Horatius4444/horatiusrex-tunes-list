@@ -6,6 +6,7 @@ import { MadeWithDyad } from "@/components/made-with-dyad";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { showError, showSuccess } from "@/utils/toast";
+import { format } from "date-fns";
 
 interface Song {
   title: string;
@@ -27,6 +28,28 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
     }
   };
 
+  const handleExportSongs = () => {
+    if (songs.length === 0) {
+      showError("Δεν υπάρχουν τραγούδια για εξαγωγή.");
+      return;
+    }
+
+    const formattedSongs = songs
+      .map((song) => `${song.title} - ${format(song.date, "yyyy-MM-dd")}`)
+      .join("\n");
+
+    const blob = new Blob([formattedSongs], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "horatiusrex_songs.txt";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showSuccess("Τα τραγούδια εξήχθησαν επιτυχώς σε αρχείο κειμένου!");
+  };
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
       <div className="text-center mb-8">
@@ -42,6 +65,9 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
         <Link to="/add-song">
           <Button className="px-6 py-3 text-lg">Προσθήκη Νέου Τραγουδιού</Button>
         </Link>
+        <Button onClick={handleExportSongs} className="px-6 py-3 text-lg">
+          Εξαγωγή σε Αρχείο Κειμένου
+        </Button>
         <Button onClick={handleClearSongs} variant="destructive" className="px-6 py-3 text-lg">
           Εκκαθάριση Λίστας
         </Button>
