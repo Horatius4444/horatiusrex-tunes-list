@@ -99,7 +99,7 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
     <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
       <LanguageSwitcher />
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold mb-4 text-foreground">{t('addSongTitle')}</h1>
+        <h1 className="text-4xl font-bold mb-4 text-foreground font-display">{t('addSongTitle')}</h1>
         <p className="text-xl text-muted-foreground">
           {t('addSongDescription')}
         </p>

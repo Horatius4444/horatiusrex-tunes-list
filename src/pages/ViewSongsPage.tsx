@@ -58,7 +58,7 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
     <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
       <LanguageSwitcher />
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold mb-4 text-foreground">{t('songListTitle')}</h1>
+        <h1 className="text-4xl font-bold mb-4 text-foreground font-display">{t('songListTitle')}</h1>
         <p className="text-xl text-muted-foreground">
           {t('songListDescription')}
         </p>

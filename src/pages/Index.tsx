@@ -20,7 +20,7 @@ const Index = () => {
       <LanguageSwitcher />
       <MadeWithDyad />
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold mb-4 text-foreground">{t('appTitle')}</h1>
+        <h1 className="text-4xl font-bold mb-4 text-foreground font-display">{t('appTitle')}</h1>
       </div>
       <Button onClick={handleEnter} className="px-6 py-3 text-lg rounded-full">
         {t('enter')}

@@ -18,6 +18,9 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        display: ['"Playfair Display"', 'serif'], // Add Playfair Display
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
