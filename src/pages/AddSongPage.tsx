@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import SongInputForm from "@/components/SongInputForm";
 import { MadeWithDyad } from "@/components/made-with-dyad";
 import { useNavigate } from "react-router-dom";
@@ -8,6 +8,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { showSuccess, showError } from "@/utils/toast";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { CalendarIcon } from "lucide-react";
 
 interface Song {
   title: string;
@@ -22,6 +27,7 @@ interface AddSongPageProps {
 const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch }) => {
   const navigate = useNavigate();
   const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const [uploadDate, setUploadDate] = useState<Date | undefined>(new Date()); // State for the upload date
 
   const handleAddSongAndNavigate = (newSong: Song) => {
     onAddSong(newSong);
@@ -32,6 +38,14 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
     const file = event.target.files?.[0];
     if (!file) {
       showError("Δεν επιλέχθηκε αρχείο.");
+      return;
+    }
+
+    if (!uploadDate) {
+      showError("Παρακαλώ επιλέξτε ημερομηνία για τα τραγούδια του αρχείου.");
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
       return;
     }
 
@@ -58,7 +72,7 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
 
       const newSongs: Song[] = lines.map(title => ({
         title,
-        date: new Date(), // Assign current date to uploaded songs
+        date: uploadDate, // Use the selected uploadDate
       }));
 
       onAddSongsBatch(newSongs);
@@ -94,6 +108,31 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
             Επιλέξτε ένα αρχείο κειμένου (.txt) όπου κάθε γραμμή περιέχει τον τίτλο ενός τραγουδιού.
           </p>
           <div>
+            <Label htmlFor="uploadDate" className="text-foreground">Ημερομηνία για τα τραγούδια του αρχείου</Label>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant={"outline"}
+                  className={cn(
+                    "w-full justify-start text-left font-normal mt-1",
+                    !uploadDate && "text-muted-foreground"
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {uploadDate ? format(uploadDate, "PPP") : <span>Επιλέξτε ημερομηνία</span>}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0">
+                <Calendar
+                  mode="single"
+                  selected={uploadDate}
+                  onSelect={setUploadDate}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
+          <div className="mt-4">
             <Label htmlFor="songFile" className="text-foreground">Επιλέξτε Αρχείο</Label>
             <Input
               id="songFile"
