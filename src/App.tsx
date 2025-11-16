@@ -5,8 +5,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import AddSongPage from "./pages/AddSongPage"; // Import the new AddSongPage
-import ViewSongsPage from "./pages/ViewSongsPage"; // Import the new ViewSongsPage
+import AddSongPage from "./pages/AddSongPage";
+import ViewSongsPage from "./pages/ViewSongsPage";
 import NotFound from "./pages/NotFound";
 
 interface Song {
@@ -23,6 +23,10 @@ const App = () => {
     setSongs((prevSongs) => [...prevSongs, newSong]);
   };
 
+  const handleClearSongs = () => {
+    setSongs([]);
+  };
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
@@ -32,7 +36,10 @@ const App = () => {
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/add-song" element={<AddSongPage onAddSong={handleAddSong} />} />
-            <Route path="/view-songs" element={<ViewSongsPage songs={songs} />} />
+            <Route
+              path="/view-songs"
+              element={<ViewSongsPage songs={songs} onClearSongs={handleClearSongs} />} // Pass onClearSongs
+            />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
