@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -17,7 +17,27 @@ interface Song {
 const queryClient = new QueryClient();
 
 const App = () => {
-  const [songs, setSongs] = useState<Song[]>([]);
+  // Initialize songs state from localStorage or an empty array
+  const [songs, setSongs] = useState<Song[]>(() => {
+    if (typeof window !== 'undefined') {
+      const savedSongs = localStorage.getItem("horatiusrex_songs");
+      if (savedSongs) {
+        // Parse dates correctly when loading from localStorage
+        return JSON.parse(savedSongs).map((song: any) => ({
+          ...song,
+          date: new Date(song.date),
+        }));
+      }
+    }
+    return [];
+  });
+
+  // Save songs to localStorage whenever the songs state changes
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem("horatiusrex_songs", JSON.stringify(songs));
+    }
+  }, [songs]);
 
   const handleAddSong = (newSong: Song) => {
     setSongs((prevSongs) => [...prevSongs, newSong]);
