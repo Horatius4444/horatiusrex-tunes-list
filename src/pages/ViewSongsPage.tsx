@@ -4,10 +4,11 @@ import React from "react";
 import SongList from "@/components/SongList";
 import { MadeWithDyad } from "@/components/made-with-dyad";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
 import { showError, showSuccess } from "@/utils/toast";
 import { format } from "date-fns";
-import NavigationBar from "@/components/NavigationBar"; // Import the new component
+import NavigationBar from "@/components/NavigationBar";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 interface Song {
   title: string;
@@ -16,22 +17,24 @@ interface Song {
 
 interface ViewSongsPageProps {
   songs: Song[];
-  onClearSongs: () => void; // New prop for clearing songs
+  onClearSongs: () => void;
 }
 
 const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) => {
+  const { t } = useTranslation();
+
   const handleClearSongs = () => {
-    if (window.confirm("Είστε σίγουροι ότι θέλετε να διαγράψετε όλα τα τραγούδια;")) {
+    if (window.confirm(t("confirmClearSongs"))) {
       onClearSongs();
-      showSuccess("Η λίστα τραγουδιών εκκαθαρίστηκε!");
+      showSuccess(t("listClearedSuccess"));
     } else {
-      showError("Η εκκαθάριση ακυρώθηκε.");
+      showError(t("clearCancelled"));
     }
   };
 
   const handleExportSongs = () => {
     if (songs.length === 0) {
-      showError("Δεν υπάρχουν τραγούδια για εξαγωγή.");
+      showError(t("noSongsToExport"));
       return;
     }
 
@@ -48,30 +51,30 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    showSuccess("Τα τραγούδια εξήχθησαν επιτυχώς σε αρχείο κειμένου!");
+    showSuccess(t("songsExportedSuccess"));
   };
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
+      <LanguageSwitcher />
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold mb-4 text-foreground">Λίστα Τραγουδιών</h1>
+        <h1 className="text-4xl font-bold mb-4 text-foreground">{t('songListTitle')}</h1>
         <p className="text-xl text-muted-foreground">
-          Όλα τα τραγούδια που έχετε προσθέσει, ταξινομημένα αλφαβητικά.
+          {t('songListDescription')}
         </p>
       </div>
       <div className="w-full max-w-2xl mb-8">
         <SongList songs={songs} />
       </div>
       <div className="flex space-x-4 mb-4">
-        {/* Removed Link to /add-song here to avoid duplicate navigation, NavigationBar handles it */}
         <Button onClick={handleExportSongs} className="px-6 py-3 text-lg">
-          Εξαγωγή σε Αρχείο Κειμένου
+          {t('exportToFileButton')}
         </Button>
         <Button onClick={handleClearSongs} variant="destructive" className="px-6 py-3 text-lg">
-          Εκκαθάριση Λίστας
+          {t('clearListButton')}
         </Button>
       </div>
-      <NavigationBar currentPage={3} totalPages={3} /> {/* Add NavigationBar */}
+      <NavigationBar currentPage={3} totalPages={3} />
       <MadeWithDyad />
     </div>
   );

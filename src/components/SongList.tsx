@@ -3,6 +3,7 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 interface Song {
   title: string;
@@ -17,15 +18,16 @@ const SongList: React.FC<SongListProps> = ({ songs }) => {
   const sortedSongs = [...songs].sort((a, b) =>
     a.title.localeCompare(b.title)
   );
+  const { t } = useTranslation();
 
   return (
     <Card className="w-full max-w-2xl">
       <CardHeader>
-        <CardTitle className="text-foreground">Λίστα Τραγουδιών</CardTitle>
+        <CardTitle className="text-foreground">{t('songListTitle')}</CardTitle>
       </CardHeader>
       <CardContent>
         {sortedSongs.length === 0 ? (
-          <p className="text-muted-foreground">Δεν υπάρχουν τραγούδια ακόμα. Προσθέστε μερικά!</p>
+          <p className="text-muted-foreground">{t('noSongsYet')}</p>
         ) : (
           <ul className="space-y-2">
             {sortedSongs.map((song, index) => (

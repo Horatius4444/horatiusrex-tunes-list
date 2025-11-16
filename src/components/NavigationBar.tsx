@@ -2,7 +2,8 @@
 
 import React from "react";
 import { Button } from "@/components/ui/button";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 interface NavigationBarProps {
   currentPage: number;
@@ -11,7 +12,7 @@ interface NavigationBarProps {
 
 const NavigationBar: React.FC<NavigationBarProps> = ({ currentPage, totalPages }) => {
   const navigate = useNavigate();
-  const location = useLocation();
+  const { t } = useTranslation();
 
   const handlePrevious = () => {
     if (currentPage === 2) {
@@ -32,13 +33,13 @@ const NavigationBar: React.FC<NavigationBarProps> = ({ currentPage, totalPages }
   return (
     <div className="flex items-center justify-between w-full max-w-md mt-8 p-4 bg-card rounded-lg shadow-sm">
       <Button onClick={handlePrevious} disabled={currentPage === 1} className="px-4 py-2">
-        Πίσω
+        {t('back')}
       </Button>
       <span className="text-lg font-semibold text-foreground">
-        Σελίδα {currentPage} / {totalPages}
+        {t('page')} {currentPage} / {totalPages}
       </span>
       <Button onClick={handleNext} disabled={currentPage === totalPages} className="px-4 py-2">
-        Εμπρός
+        {t('next')}
       </Button>
     </div>
   );

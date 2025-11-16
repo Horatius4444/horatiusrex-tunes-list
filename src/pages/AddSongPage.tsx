@@ -13,7 +13,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
-import NavigationBar from "@/components/NavigationBar"; // Import the new component
+import NavigationBar from "@/components/NavigationBar";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 interface Song {
   title: string;
@@ -28,22 +30,23 @@ interface AddSongPageProps {
 const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch }) => {
   const navigate = useNavigate();
   const fileInputRef = React.useRef<HTMLInputElement>(null);
-  const [uploadDate, setUploadDate] = useState<Date | undefined>(new Date()); // State for the upload date
+  const [uploadDate, setUploadDate] = useState<Date | undefined>(new Date());
+  const { t } = useTranslation();
 
   const handleAddSongAndNavigate = (newSong: Song) => {
     onAddSong(newSong);
-    navigate("/view-songs"); // Navigate to the song list page after adding
+    navigate("/view-songs");
   };
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) {
-      showError("Δεν επιλέχθηκε αρχείο.");
+      showError(t("noFileSelectedError"));
       return;
     }
 
     if (!uploadDate) {
-      showError("Παρακαλώ επιλέξτε ημερομηνία για τα τραγούδια του αρχείου.");
+      showError(t("selectDateForFileError"));
       if (fileInputRef.current) {
         fileInputRef.current.value = "";
       }
@@ -51,9 +54,9 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
     }
 
     if (file.type !== "text/plain") {
-      showError("Παρακαλώ επιλέξτε ένα αρχείο κειμένου (.txt).");
+      showError(t("invalidFileTypeError"));
       if (fileInputRef.current) {
-        fileInputRef.current.value = ""; // Clear the file input
+        fileInputRef.current.value = "";
       }
       return;
     }
@@ -64,7 +67,7 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
       const lines = text.split("\n").map(line => line.trim()).filter(line => line.length > 0);
       
       if (lines.length === 0) {
-        showError("Το αρχείο κειμένου είναι κενό ή δεν περιέχει τίτλους τραγουδιών.");
+        showError(t("emptyFileError"));
         if (fileInputRef.current) {
           fileInputRef.current.value = "";
         }
@@ -73,18 +76,18 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
 
       const newSongs: Song[] = lines.map(title => ({
         title,
-        date: uploadDate, // Use the selected uploadDate
+        date: uploadDate,
       }));
 
       onAddSongsBatch(newSongs);
-      showSuccess(`Προστέθηκαν ${newSongs.length} τραγούδια από το αρχείο!`);
-      navigate("/view-songs"); // Navigate to the song list page after adding
+      showSuccess(`${newSongs.length} ${t("songsAddedFromFileSuccess")}`);
+      navigate("/view-songs");
       if (fileInputRef.current) {
-        fileInputRef.current.value = ""; // Clear the file input after successful upload
+        fileInputRef.current.value = "";
       }
     };
     reader.onerror = () => {
-      showError("Σφάλμα κατά την ανάγνωση του αρχείου.");
+      showError(t("fileReadError"));
       if (fileInputRef.current) {
         fileInputRef.current.value = "";
       }
@@ -94,22 +97,23 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
+      <LanguageSwitcher />
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold mb-4 text-foreground">Προσθήκη Νέου Τραγουδιού</h1>
+        <h1 className="text-4xl font-bold mb-4 text-foreground">{t('addSongTitle')}</h1>
         <p className="text-xl text-muted-foreground">
-          Εισάγετε τα στοιχεία του τραγουδιού που παίξατε ή ανεβάστε ένα αρχείο.
+          {t('addSongDescription')}
         </p>
       </div>
       <div className="w-full max-w-md space-y-6">
         <SongInputForm onAddSong={handleAddSongAndNavigate} />
 
         <div className="border-t pt-6 space-y-4 p-4 border rounded-lg shadow-sm bg-card">
-          <h2 className="text-2xl font-semibold text-foreground">Ανέβασμα Αρχείου Τραγουδιών</h2>
+          <h2 className="text-2xl font-semibold text-foreground">{t('uploadFileTitle')}</h2>
           <p className="text-muted-foreground text-sm">
-            Επιλέξτε ένα αρχείο κειμένου (.txt) όπου κάθε γραμμή περιέχει τον τίτλο ενός τραγουδιού.
+            {t('uploadFileDescription')}
           </p>
           <div>
-            <Label htmlFor="uploadDate" className="text-foreground">Ημερομηνία για τα τραγούδια του αρχείου</Label>
+            <Label htmlFor="uploadDate" className="text-foreground">{t('uploadDateLabel')}</Label>
             <Popover>
               <PopoverTrigger asChild>
                 <Button
@@ -120,7 +124,7 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
                   )}
                 >
                   <CalendarIcon className="mr-2 h-4 w-4" />
-                  {uploadDate ? format(uploadDate, "PPP") : <span>Επιλέξτε ημερομηνία</span>}
+                  {uploadDate ? format(uploadDate, "PPP") : <span>{t('selectDate')}</span>}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0">
@@ -134,7 +138,7 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
             </Popover>
           </div>
           <div className="mt-4">
-            <Label htmlFor="songFile" className="text-foreground">Επιλέξτε Αρχείο</Label>
+            <Label htmlFor="songFile" className="text-foreground">{t('selectFile')}</Label>
             <Input
               id="songFile"
               type="file"
@@ -146,7 +150,7 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
           </div>
         </div>
       </div>
-      <NavigationBar currentPage={2} totalPages={3} /> {/* Add NavigationBar */}
+      <NavigationBar currentPage={2} totalPages={3} />
       <MadeWithDyad />
     </div>
   );
