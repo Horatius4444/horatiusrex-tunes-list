@@ -14,13 +14,13 @@ const Index = () => {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
+      <MadeWithDyad /> {/* Moved MadeWithDyad here */}
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold mb-4 text-foreground">HoratiusRex DIY The Complete Tunes List</h1>
       </div>
-      <Button onClick={handleEnter} className="px-8 py-4 text-xl">
+      <Button onClick={handleEnter} className="px-6 py-3 text-lg rounded-full"> {/* Made button smaller and round */}
         Είσοδος
       </Button>
-      <MadeWithDyad />
     </div>
   );
 };
