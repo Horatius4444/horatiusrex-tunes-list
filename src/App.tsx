@@ -1,29 +1,45 @@
+import React, { useState } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import SongsPage from "./pages/SongsPage"; // Import the new SongsPage
+import AddSongPage from "./pages/AddSongPage"; // Import the new AddSongPage
+import ViewSongsPage from "./pages/ViewSongsPage"; // Import the new ViewSongsPage
 import NotFound from "./pages/NotFound";
+
+interface Song {
+  title: string;
+  date: Date;
+}
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/songs" element={<SongsPage />} /> {/* New route for SongsPage */}
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+const App = () => {
+  const [songs, setSongs] = useState<Song[]>([]);
+
+  const handleAddSong = (newSong: Song) => {
+    setSongs((prevSongs) => [...prevSongs, newSong]);
+  };
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/add-song" element={<AddSongPage onAddSong={handleAddSong} />} />
+            <Route path="/view-songs" element={<ViewSongsPage songs={songs} />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;

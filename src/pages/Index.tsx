@@ -11,7 +11,7 @@ const Index = () => {
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold mb-4 text-foreground">HoratiusRex DIY The Complete Tunes List</h1>
       </div>
-      <Link to="/songs">
+      <Link to="/add-song">
         <Button className="px-8 py-4 text-lg">Είσοδος</Button>
       </Link>
       <MadeWithDyad />
