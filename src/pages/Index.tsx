@@ -4,6 +4,7 @@ import React from "react";
 import { MadeWithDyad } from "@/components/made-with-dyad";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import NavigationBar from "@/components/NavigationBar"; // Import the new component
 
 const Index = () => {
   return (
@@ -11,9 +12,8 @@ const Index = () => {
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold mb-4 text-foreground">HoratiusRex DIY The Complete Tunes List</h1>
       </div>
-      <Link to="/add-song">
-        <Button className="px-8 py-4 text-lg">Είσοδος</Button>
-      </Link>
+      {/* The existing button will be replaced by the navigation bar for consistency */}
+      <NavigationBar currentPage={1} totalPages={3} />
       <MadeWithDyad />
     </div>
   );

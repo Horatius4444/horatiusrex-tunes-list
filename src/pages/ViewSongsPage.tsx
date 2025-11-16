@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { showError, showSuccess } from "@/utils/toast";
 import { format } from "date-fns";
+import NavigationBar from "@/components/NavigationBar"; // Import the new component
 
 interface Song {
   title: string;
@@ -62,9 +63,7 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
         <SongList songs={songs} />
       </div>
       <div className="flex space-x-4 mb-4">
-        <Link to="/add-song">
-          <Button className="px-6 py-3 text-lg">Προσθήκη Νέου Τραγουδιού</Button>
-        </Link>
+        {/* Removed Link to /add-song here to avoid duplicate navigation, NavigationBar handles it */}
         <Button onClick={handleExportSongs} className="px-6 py-3 text-lg">
           Εξαγωγή σε Αρχείο Κειμένου
         </Button>
@@ -72,6 +71,7 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
           Εκκαθάριση Λίστας
         </Button>
       </div>
+      <NavigationBar currentPage={3} totalPages={3} /> {/* Add NavigationBar */}
       <MadeWithDyad />
     </div>
   );

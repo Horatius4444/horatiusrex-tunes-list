@@ -13,6 +13,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
+import NavigationBar from "@/components/NavigationBar"; // Import the new component
 
 interface Song {
   title: string;
@@ -145,6 +146,7 @@ const AddSongPage: React.FC<AddSongPageProps> = ({ onAddSong, onAddSongsBatch })
           </div>
         </div>
       </div>
+      <NavigationBar currentPage={2} totalPages={3} /> {/* Add NavigationBar */}
       <MadeWithDyad />
     </div>
   );
