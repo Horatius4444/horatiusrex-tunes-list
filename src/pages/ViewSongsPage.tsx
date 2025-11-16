@@ -38,8 +38,13 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
       return;
     }
 
-    const formattedSongs = songs
-      .map((song) => `${song.title} - ${format(song.date, "yyyy-MM-dd")}`)
+    // Sort songs alphabetically by title before exporting to match the display order
+    const sortedSongs = [...songs].sort((a, b) =>
+      a.title.localeCompare(b.title)
+    );
+
+    const formattedSongs = sortedSongs
+      .map((song, index) => `${index + 1}. ${song.title} - ${format(song.date, "yyyy-MM-dd")}`)
       .join("\n");
 
     const blob = new Blob([formattedSongs], { type: "text/plain;charset=utf-8" });
