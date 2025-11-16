@@ -37,6 +37,9 @@
   "pageNotFoundMessage": "Oops! Page not found",
   "returnToHome": "Return to Home",
   "saveButton": "Save",
-  "saveConfirmation": "Songs are automatically saved!",
-  "exitAppButton": "Exit App"
+  "songsSavedManually": "Songs saved manually!",
+  "exitAppButton": "Exit App",
+  "autosaveToggle": "Autosave",
+  "autosaveEnabledToast": "Autosave enabled. Changes are saved automatically.",
+  "autosaveDisabledToast": "Autosave disabled. Remember to save manually!"
 }

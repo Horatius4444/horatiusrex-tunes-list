@@ -9,7 +9,9 @@ import { format } from "date-fns";
 import NavigationBar from "@/components/NavigationBar";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { useNavigate } from "react-router-dom"; // Import useNavigate
+import { useNavigate } from "react-router-dom";
+import { Switch } from "@/components/ui/switch"; // Import Switch component
+import { Label } from "@/components/ui/label"; // Import Label component
 
 interface Song {
   title: string;
@@ -19,11 +21,20 @@ interface Song {
 interface ViewSongsPageProps {
   songs: Song[];
   onClearSongs: () => void;
+  onSaveSongs: (songs: Song[]) => void; // New prop for manual save
+  autoSaveEnabled: boolean; // New prop for autosave state
+  setAutoSaveEnabled: (enabled: boolean) => void; // New prop for autosave setter
 }
 
-const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) => {
+const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ 
+  songs, 
+  onClearSongs, 
+  onSaveSongs, 
+  autoSaveEnabled, 
+  setAutoSaveEnabled 
+}) => {
   const { t } = useTranslation();
-  const navigate = useNavigate(); // Initialize useNavigate
+  const navigate = useNavigate();
 
   const handleClearSongs = () => {
     if (window.confirm(t("confirmClearSongs"))) {
@@ -40,7 +51,6 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
       return;
     }
 
-    // Sort songs alphabetically by title before exporting to match the display order
     const sortedSongs = [...songs].sort((a, b) =>
       a.title.localeCompare(b.title)
     );
@@ -62,13 +72,23 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
   };
 
   const handleSave = () => {
-    // Since songs are automatically saved to localStorage via useEffect in App.tsx,
-    // this button just provides a confirmation.
-    showSuccess(t("saveConfirmation"));
+    onSaveSongs(songs); // Call the passed save function
+  };
+
+  const handleToggleAutosave = (checked: boolean) => {
+    setAutoSaveEnabled(checked);
+    if (checked) {
+      showSuccess(t("autosaveEnabledToast"));
+    } else {
+      showError(t("autosaveDisabledToast"));
+    }
   };
 
   const handleExitApp = () => {
-    navigate("/"); // Navigate to the home page
+    if (!autoSaveEnabled) {
+      showError(t("autosaveDisabledToast")); // Remind user to save manually
+    }
+    navigate("/");
   };
 
   return (
@@ -83,19 +103,27 @@ const ViewSongsPage: React.FC<ViewSongsPageProps> = ({ songs, onClearSongs }) =>
       <div className="w-full max-w-2xl mb-8">
         <SongList songs={songs} />
       </div>
-      <div className="flex flex-wrap justify-center gap-4 mb-4"> {/* Use flex-wrap and gap for better responsiveness */}
+      <div className="flex flex-wrap justify-center gap-4 mb-4">
         <Button onClick={handleExportSongs} className="px-6 py-3 text-lg">
           {t('exportToFileButton')}
         </Button>
         <Button onClick={handleClearSongs} variant="destructive" className="px-6 py-3 text-lg">
           {t('clearListButton')}
         </Button>
-        <Button onClick={handleSave} variant="default" className="px-6 py-3 text-lg bg-green-600 hover:bg-green-700 text-white"> {/* Green for Save */}
+        <Button onClick={handleSave} variant="default" className="px-6 py-3 text-lg bg-green-600 hover:bg-green-700 text-white">
           {t('saveButton')}
         </Button>
-        <Button onClick={handleExitApp} variant="outline" className="px-6 py-3 text-lg border-red-500 text-red-500 hover:bg-red-500 hover:text-white"> {/* Red outline for Exit */}
+        <Button onClick={handleExitApp} variant="outline" className="px-6 py-3 text-lg border-red-500 text-red-500 hover:bg-red-500 hover:text-white">
           {t('exitAppButton')}
         </Button>
+      </div>
+      <div className="flex items-center space-x-2 mb-8">
+        <Switch
+          id="autosave-mode"
+          checked={autoSaveEnabled}
+          onCheckedChange={handleToggleAutosave}
+        />
+        <Label htmlFor="autosave-mode" className="text-foreground text-lg">{t('autosaveToggle')}</Label>
       </div>
       <NavigationBar currentPage={3} totalPages={3} />
       <MadeWithDyad />

@@ -8,6 +8,8 @@ import Index from "./pages/Index";
 import AddSongPage from "./pages/AddSongPage";
 import ViewSongsPage from "./pages/ViewSongsPage";
 import NotFound from "./pages/NotFound";
+import { showSuccess, showError } from "@/utils/toast"; // Import toast utilities
+import { useTranslation } from "react-i18next"; // Import useTranslation
 
 interface Song {
   title: string;
@@ -17,12 +19,13 @@ interface Song {
 const queryClient = new QueryClient();
 
 const App = () => {
+  const { t } = useTranslation();
+
   // Initialize songs state from localStorage or an empty array
   const [songs, setSongs] = useState<Song[]>(() => {
     if (typeof window !== 'undefined') {
       const savedSongs = localStorage.getItem("horatiusrex_songs");
       if (savedSongs) {
-        // Parse dates correctly when loading from localStorage
         return JSON.parse(savedSongs).map((song: any) => ({
           ...song,
           date: new Date(song.date),
@@ -32,12 +35,36 @@ const App = () => {
     return [];
   });
 
-  // Save songs to localStorage whenever the songs state changes
+  // Initialize autosave state from localStorage, default to false
+  const [autoSaveEnabled, setAutoSaveEnabled] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const savedAutoSave = localStorage.getItem("horatiusrex_autosave");
+      return savedAutoSave ? JSON.parse(savedAutoSave) : false;
+    }
+    return false;
+  });
+
+  // Effect to save autosave preference to localStorage
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      localStorage.setItem("horatiusrex_songs", JSON.stringify(songs));
+      localStorage.setItem("horatiusrex_autosave", JSON.stringify(autoSaveEnabled));
     }
-  }, [songs]);
+  }, [autoSaveEnabled]);
+
+  // Function to explicitly save songs to localStorage
+  const saveSongsToLocalStorage = (currentSongs: Song[]) => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem("horatiusrex_songs", JSON.stringify(currentSongs));
+      showSuccess(t("songsSavedManually"));
+    }
+  };
+
+  // Effect to automatically save songs if autosave is enabled
+  useEffect(() => {
+    if (autoSaveEnabled) {
+      saveSongsToLocalStorage(songs);
+    }
+  }, [songs, autoSaveEnabled]); // Dependency on songs and autoSaveEnabled
 
   const handleAddSong = (newSong: Song) => {
     setSongs((prevSongs) => [...prevSongs, newSong]);
@@ -65,7 +92,15 @@ const App = () => {
             />
             <Route
               path="/view-songs"
-              element={<ViewSongsPage songs={songs} onClearSongs={handleClearSongs} />}
+              element={
+                <ViewSongsPage 
+                  songs={songs} 
+                  onClearSongs={handleClearSongs} 
+                  onSaveSongs={saveSongsToLocalStorage} // Pass the save function
+                  autoSaveEnabled={autoSaveEnabled} // Pass autosave state
+                  setAutoSaveEnabled={setAutoSaveEnabled} // Pass autosave setter
+                />
+              }
             />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
