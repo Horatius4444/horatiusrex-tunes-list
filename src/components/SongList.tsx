@@ -32,7 +32,7 @@ const SongList: React.FC<SongListProps> = ({ songs }) => {
           <ul className="space-y-2">
             {sortedSongs.map((song, index) => (
               <li key={index} className="flex justify-between items-center p-3 border rounded-md bg-background text-foreground">
-                <span className="font-medium">{song.title}</span>
+                <span className="font-medium">{index + 1}. {song.title}</span> {/* Added numbering here */}
                 <span className="text-sm text-muted-foreground">{format(song.date, "PPP")}</span>
               </li>
             ))}
